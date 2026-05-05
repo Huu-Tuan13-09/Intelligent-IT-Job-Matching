@@ -1,0 +1,74 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# .dockerignore – Keeps the Docker build context lean and fast
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Secrets (never bake into image) ───────────────────────────────────────────
+.env
+
+# ── Virtual Environments ───────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+.env_dir/
+ENV/
+
+# ── Python Bytecode & Cache ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# ── Testing & Coverage ─────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+*.xml
+
+# ── Data Volumes (mounted at runtime, never baked in) ──────────────────────────
+# Raw CVs and the ChromaDB index are persistent volumes — not image content.
+data/chroma_db/
+data/raw_cvs/
+
+# ── HuggingFace Local Model Cache (model is downloaded during build) ───────────
+.cache/
+
+# ── Docker Files (not needed inside the image) ─────────────────────────────────
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# ── Version Control ───────────────────────────────────────────────────────────
+.git/
+.gitignore
+.github/
+
+# ── IDE & Editor ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# ── OS Artifacts ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Large Binary Model Files (if downloaded locally outside build) ─────────────
+*.bin
+*.safetensors
+*.gguf
+
+# ── Packaging Artifacts ───────────────────────────────────────────────────────
+build/
+dist/
+*.egg-info/
+.eggs/

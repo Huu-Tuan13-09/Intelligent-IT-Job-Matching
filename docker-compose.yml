@@ -1,0 +1,44 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Intelligent IT Job Matching RAG System – Docker Compose
+# ─────────────────────────────────────────────────────────────────────────────
+
+services:
+  rag-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: it-job-matcher
+
+    # ── Port Mapping ───────────────────────────────────────────────────────────
+    ports:
+      - "8501:8501"
+
+    # ── Persistent Volumes ─────────────────────────────────────────────────────
+    # ./data/raw_cvs   → stores uploaded PDF CVs across container restarts
+    # ./data/chroma_db → persists the ChromaDB vector index permanently
+    volumes:
+      - ./data:/app/data
+
+    # ── Environment Variables ──────────────────────────────────────────────────
+    # Loads GROQ_API_KEY, EMBEDDING_MODEL, TOP_K_RESULTS, etc. from .env
+    env_file:
+      - .env
+
+    # Hard-coded overrides (always apply regardless of .env content)
+    environment:
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STREAMLIT_BROWSER_GATHER_USAGE_STATS=false
+      - HF_HOME=/app/.cache/huggingface
+      - SENTENCE_TRANSFORMERS_HOME=/app/.cache/sentence_transformers
+
+    # ── Restart Policy ─────────────────────────────────────────────────────────
+    restart: unless-stopped
+
+    # ── Health Check (mirrors Dockerfile HEALTHCHECK) ──────────────────────────
+    healthcheck:
+      test: ["CMD", "curl", "--silent", "--fail", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s

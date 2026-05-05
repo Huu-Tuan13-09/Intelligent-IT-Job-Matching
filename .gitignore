@@ -1,0 +1,49 @@
+# ─── Secrets ──────────────────────────────────────────────────────────────────
+.env
+
+# ─── Project Data (not committed to VCS) ──────────────────────────────────────
+data/chroma_db/
+data/raw_cvs/
+
+# ─── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# ─── Virtual Environments ─────────────────────────────────────────────────────
+venv/
+.venv/
+env/
+.env/
+ENV/
+
+# ─── Packaging ────────────────────────────────────────────────────────────────
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# ─── Testing & Coverage ───────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ─── IDE & OS ─────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ─── Streamlit ────────────────────────────────────────────────────────────────
+.streamlit/secrets.toml
+
+# ─── HuggingFace Cache ────────────────────────────────────────────────────────
+# Models are downloaded automatically; exclude from repo
+*.bin
+*.safetensors
